@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Secret Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="rain">
+    <div class="container" id="portal-screen">
+        <div class="card" id="login-card">
+            <h1>ENTER THE SECRET CODE?</h1>
+            <input type="text" class="code-input" id="code-field" placeholder="Enter code...">
+            <button class="enter-btn" onclick="verifyPortal()">Enter</button>
+        </div>
+        <p class="footer-text">
+            Whenever you feel sad, anxious, or overthinking... come here.
+        </p>
+    </div>
+
+    <div class="main-wrapper" id="home-screen" style="display: none;">
+        <div class="tab-buttons">
+            <button class="tab-btn active" id="btn-love" onclick="showTab('love-letter')">❤️ Love Letter</button>
+            <button class="tab-btn" id="btn-anxiety" onclick="showTab('anxiety')">❤️ Read this to remove anxiety</button>
+        </div>
+
+        <div id="love-letter" class="tab-content active">
+    <div class="main-card">
+        <h2 class="title-pink">Letter For You</h2>
+        <div class="expand-container" id="letter-box">
+            <button class="expand-toggle" onclick="toggleLetter()">
+                <span class="arrow">↓</span> Read now <span class="arrow">↓</span>
+            </button>
+            <div class="content-text">
+                <p>Hiii baby,</p> <br>
+                <p>I just want you to know how much you mean to me. Out of everyone in this world, I’m so grateful I met someone like you.</p> <br>
+
+                
+                <p>You make my days lighter, jud, and my heart feels so full full storage na HAHAHA. As in, wala jud ko ga-expect nga ikaw akong ma meet, and you opened my heart again after 2 years of keeping it closed. Sa imoha nako na feel ang spark, ang excitement, and what it feels like to be loved. I really thought I’d stay single for the rest of my life, pero dili diay haha. Tinuod jud diay ilang giingon wait for the right time kung kanus a ihatag sa Ginoo ang para sa imo. Then you came into my life. Murag gi plan jud ni God atong pag meet, especially kay pareha ta’g mga past experiences. I’m really grateful not just to meet you, but to have you as my girlfriend.</p> <br>
+                
+                <p>Also, when I’m with you, mawala jud tanan nako problems. Murag ma-blanko akong hunahuna haha. Sorry kung lutang ko basta kuyog ta pareha atong sa McDo, imbis Coke akong i order, coffee nuon huhu. Ana jud ko basta naa ko sa imo, mawala akong focus kay ikaw ra akong gi-huna-huna.</p> <br>
+                
+                <p>I know life can get heavy sometimes, and your mind can get too noisy. It’s okay. You don’t have to be scared because I’m always here for you. You can talk to me anytime, and I will always listen.</p> <br>
+                
+                <p>I love everything about you your smile, your laugh, and how caring you are to your friends. You are very special to me, and I’m really lucky to have you.</p><br>
+                
+                <p>I promise I will always treat you the way you wanted and be here for you and take care of you no matter what happens.</p> <br>
+                
+                <p>I love you so much, cheee. Ang akong babyyy 💖</p>  <br>
+
+                <p>From, Monmon</p>
+                <div class="text-gif-bg2">
+        <p></p>
+    </div>
+                
+                <button class="close-toggle" onclick="toggleLetter()">↑</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+        <div id="anxiety" class="tab-content">
+    <div class="main-card">
+        <h2 class="title-pink">Breathe...</h2>
+        
+        <div class="expand-container" id="anxiety-box">
+            <button class="expand-toggle" onclick="toggleAnxiety()">
+                <span class="arrow">↓</span> Read this to feel better <span class="arrow">↓</span>
+            </button>
+            
+            <div class="content-text" id="anxiety-text">
+                <p>My babyy,</p> <br>
+                <p>If you’re reading this, maybe your mind feels too heavy right now. Maybe your thoughts won’t stop, and everything feels too much. But hey… it’s okay. You don’t have to fight it alone.</p> <br>
+                
+                <p>Take a slow breath, babyy. Inhale… then exhale. You’re safe. Nothing bad is happening right now. It’s just your minddd rana being a little too loud, but it will pass. I promise.</p> <br>
+                
+                <p>You’re stronger than you think. You’ve been through so much already, and you’re still here. I’m so proud of you babyy.</p> <br>
+                
+                <p>If imongg thoughts is start to overthink again, just remember this I’m here for you. You can talk to me anytime, about anything. I will listen, I won’t judge, and I won’t leave.</p> <br>
+                
+                <p>You don’t have to be perfect. You don’t have to figure everything out right now. Just take it one step at a time, okay?</p> <br>
+                
+                <p>And please don’t forget… you are loved. So much. More than you know.</p> <br>
+
+                <p>Always remember that God is always with you.</p> <br>
+                
+                <p>I love you, always baby 💖</p> <br>
+
+                <center><p> Be like this oh, chill lang si nailong</p> <br></center>
+
+                <div class="text-gif-bg">
+        <p></p>
+    </div>
+                
+                <button class="close-toggle" onclick="toggleAnxiety()">↑</button>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+    <script>
+        function verifyPortal() {
+            const codeInput = document.getElementById('code-field');
+            const card = document.getElementById('login-card');
+            
+            if (codeInput.value === "04172026") {
+                // Hide Portal, Show Home
+                document.getElementById('portal-screen').style.display = 'none';
+                document.getElementById('home-screen').style.display = 'block';
+            } else {
+                // Shake effect for wrong code
+                card.classList.add('shake');
+                setTimeout(() => card.classList.remove('shake'), 500);
+                codeInput.value = "";
+            }
+        }
+
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            
+            document.getElementById(tabId).classList.add('active');
+            if(tabId === 'love-letter') document.getElementById('btn-love').classList.add('active');
+            else document.getElementById('btn-anxiety').classList.add('active');
+        }
+
+        function toggleLetter() {
+    document.getElementById('letter-box').classList.toggle('expanded');
+}
+        function toggleAnxiety() {
+    document.getElementById('anxiety-box').classList.toggle('expanded');
+}
+
+    </script>
+</body>
+</html>

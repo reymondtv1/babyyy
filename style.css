@@ -1,0 +1,174 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: linear-gradient(180deg, #ff99ff 0%, #e0b3ff 100%);
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+.text-gif-bg {
+    /* The GIF Link */
+    background-image: url('https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExN3BpMWl0OGF3bDE5ejhma3N2cTc0b243Yjl4azdweXV3cWg3MHhyaiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/0WcVHiiNNgzXFfUlg7/giphy.gif');
+    
+    /* ADJUST SIZE HERE */
+    background-size: 50%; /* Use 'cover' to fill, or 'contain' to see the whole GIF */
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    /* Padding ensures the text isn't touching the edges of the GIF */
+    padding: 10px; 
+    height: 500px; /* Adjust height as needed, or set a fixed height */
+    width: 100%; /* Full width of the container */
+    margin-top: -120px; /* Space above the GIF */
+    
+    /* Makes sure the text is readable over the GIF */
+    color: white; 
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7); 
+}
+
+.text-gif-bg2 {
+    /* The GIF Link */
+    background-image: url('https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExemY4MjFkbWNqMmJsamZxM3d4YzgxamxzcTl2eXZwMG84eTl1djNyayZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/EehPm5Xw8NokatGozq/giphy.gif');
+    
+    /* ADJUST SIZE HERE */
+    background-size: 50%; /* Use 'cover' to fill, or 'contain' to see the whole GIF */
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    /* Padding ensures the text isn't touching the edges of the GIF */
+    padding: 10px; 
+    height: 500px; /* Adjust height as needed, or set a fixed height */
+    width: 100%; /* Full width of the container */
+    margin-top: -120px; /* Space above the GIF */
+    
+    /* Makes sure the text is readable over the GIF */
+    color: white; 
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7); 
+}
+
+
+/* PORTAL STYLES */
+.container { text-align: center; width: 100%; }
+.card {
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    max-width: 450px;
+    margin: 0 auto 30px auto;
+}
+h1 { color: #ff33cc; font-size: 24px; margin-bottom: 20px; font-weight: 400; }
+.code-input {
+    width: 80%;
+    padding: 12px;
+    border: 1px solid #ff99ff;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    outline: none;
+    text-align: center;
+}
+.enter-btn {
+    background-color: #e600e6;
+    padding: 10px 30px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+}
+.footer-text { color: #ff66cc; font-size: 16px; }
+
+/* HOME PAGE STYLES */
+.main-wrapper { width: 90%; max-width: 700px; animation: fadeIn 0.8s; }
+.tab-buttons { display: flex; justify-content: center; gap: 15px; margin-bottom: 20px; }
+.tab-btn {
+    padding: 10px 15px;
+    border-radius: 12px;
+    border: none;
+    background: white;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+.tab-btn.active { background: #d9d9d9; } /* Match your screenshot's grey active state */
+
+.main-card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    min-height: 400px;
+}
+.title-pink { color: #ff33cc; font-size: 30px; margin-bottom: 20px; font-weight: 400; }
+
+/* EXPAND LOGIC */
+.expand-container {
+    border: 1px solid #ff99ff;
+    border-radius: 15px;
+    max-height: 55px;
+    transition: max-height 0.6s ease;
+    overflow: hidden;
+}
+.expand-container.expanded { max-height: 1000px; }
+.expand-toggle {
+    width: 100%;
+    padding: 15px;
+    background: none;
+    border: none;
+    color: #ff33cc;
+    font-size: 18px;
+    display: flex;
+    justify-content: space-between;
+    cursor: pointer;
+}
+.content-text {
+    padding: 20px;
+    color: #555;
+    line-height: 1.7; /* Slightly more space for readability */
+    text-align: left;
+    max-height: 500px; /* Adjust based on your preference */
+    overflow-y: auto;
+    background-color: #fffaff; /* Very subtle pink tint for the inner box */
+}
+.close-toggle { float: right; background: none; border: none; color: #ff33cc; font-size: 20px; cursor: pointer; }
+
+/* ANIMATIONS */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.shake { animation: shake 0.5s; }
+@keyframes shake {
+    10%, 90% { transform: translate3d(-1px, 0, 0); }
+    20%, 80% { transform: translate3d(2px, 0, 0); }
+    30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+    40%, 60% { transform: translate3d(4px, 0, 0); }
+}
+
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+.content-text {
+    padding: 20px;
+    color: #555;
+    line-height: 1.6;
+    text-align: left;
+    max-height: 400px; /* Limits the height of the letter box */
+    overflow-y: auto;  /* Adds a scrollbar if the letter is long */
+}
+
+.content-text::-webkit-scrollbar {
+    width: 6px;
+}
+.content-text::-webkit-scrollbar-thumb {
+    background: #ffccff;
+    border-radius: 10px;
+}
+
+.container, .main-wrapper {
+    position: relative;
+    z-index: 1;
+}
